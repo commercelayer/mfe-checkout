@@ -108,13 +108,7 @@ test.describe("paying with Checkout.com on the payment_sessions model", {
     // linked to a session cannot be removed.
     test.use({ customerOrder: "fresh" })
 
-    /**
-     * Not yet: the session vaults and Checkout.com stores the card, but no
-     * `payment_wallet` is linked to the session when the payment comes back
-     * through a 3DS redirect, which on the sandbox is every payment. Failed
-     * on 2026-11-25. Re-enable once the wallet is linked on that path.
-     */
-    test.fixme("stores a card the shopper chose to save, as a wallet", async ({
+    test("stores a card the shopper chose to save, as a wallet", async ({
       checkout,
       newPaymentsOrder,
     }) => {
