@@ -214,14 +214,19 @@ export class PaymentSessionsCheckoutPage {
   }
 
   /**
-   * The gift card box, not a payment setting, is the "payment step is ready"
-   * signal: it renders for every order on this model, including one gift cards
-   * have already covered — which is exactly when the method selector is gone.
-   * Waiting on a setting instead would hang on that order, and waiting on the
-   * step's subtitle would tie the fixture to the `en` locale.
+   * The "payment step is ready" signal is the gift card box or a payment
+   * setting, whichever shows first.
+   *
+   * The gift card box renders for every order whose market offers gift cards,
+   * including one the gift cards have already covered, which is exactly when
+   * the settings are gone. A market without a gift card setting has no box, so
+   * a setting counts too. Waiting on the step's subtitle instead would tie the
+   * fixture to the `en` locale.
    */
   async waitForPaymentStep(): Promise<void> {
-    await expect(this.giftCardBox).toBeVisible({ timeout: 60_000 })
+    await expect(this.giftCardBox.or(this.paymentSettings).first()).toBeVisible(
+      { timeout: 60_000 },
+    )
   }
 
   get giftCardBox(): Locator {

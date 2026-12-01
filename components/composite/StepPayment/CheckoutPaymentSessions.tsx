@@ -215,6 +215,9 @@ export const CheckoutPaymentSessions = ({
   return (
     <>
       <PaymentSetting
+        // Like the older model's autoSelectSinglePaymentMethod: an order that
+        // offers one payment setting opens with it selected.
+        autoSelectSinglePaymentSetting
         onSelect={onSettingSelect}
         returnUrl={paymentReturnUrl()}
         loader={settingLoader}

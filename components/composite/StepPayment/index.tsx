@@ -181,9 +181,12 @@ export const StepPayment: React.FC<{
   // both change what is paying for the order. The order comes from the
   // library: without it `setPayment` would recompute from the app's copy, which
   // at this point is still the order from before the change.
+  //
+  // `background` as for the older model's auto-select (#681): a selection the
+  // library makes on its own can land after the customer has left this step.
   const onPaymentSessionsChange = useCallback(
     (order?: Order) => {
-      setPayment?.({ order })
+      setPayment?.({ order, background: !isActiveRef.current })
     },
     [setPayment],
   )

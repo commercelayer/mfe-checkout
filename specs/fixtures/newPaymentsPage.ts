@@ -44,6 +44,16 @@ const run = promisify(execFile)
 /** Who the order belongs to: a guest, the shared customer, or a new one. */
 type CustomerOrder = boolean | "fresh"
 
+/**
+ * A market other than `PAYMENT_SETTINGS_MARKET_CODE`, and the country of the
+ * order's address. It must offer payment settings, sell the fixture SKU and
+ * ship to that country.
+ */
+export interface OrderMarket {
+  code: string
+  country: string
+}
+
 export interface NewPaymentsOrder {
   id: string
   accessToken: string
@@ -113,15 +123,22 @@ function describe(error: unknown): string {
 
 async function mintOrder({
   asCustomer = false,
+  market = null,
 }: {
   asCustomer?: CustomerOrder
+  market?: OrderMarket | null
 } = {}): Promise<NewPaymentsOrder> {
-  const printed =
-    asCustomer === "fresh"
-      ? await mint(["order", "--customer"], await freshCustomerEnv())
-      : asCustomer
-        ? await mint(["order", "--customer"])
-        : await mint(["order"])
+  const env = asCustomer === "fresh" ? await freshCustomerEnv() : process.env
+  const printed = await mint(
+    asCustomer ? ["order", "--customer"] : ["order"],
+    market == null
+      ? env
+      : {
+          ...env,
+          PAYMENT_SETTINGS_MARKET_CODE: market.code,
+          PAYMENT_SETTINGS_COUNTRY_CODE: market.country,
+        },
+  )
   // Positional groups: this package targets es5, where named ones are a
   // compile error.
   const match = printed.match(/^\/([^?]+)\?accessToken=(.+)$/)
@@ -322,6 +339,11 @@ interface FixtureType {
    * token can remove once a payment has used it.
    */
   customerOrder: CustomerOrder
+  /**
+   * Mint the order in another market, from `test.use({ orderMarket })`, for a
+   * test that needs a market offering something the default one does not.
+   */
+  orderMarket: OrderMarket | null
   /** A fresh order on the `payment_sessions` model, already open on Payment. */
   checkout: PaymentSessionsCheckoutPage
   /** The order the checkout is showing, for reading back over the API. */
@@ -334,6 +356,7 @@ export const test = base.extend<FixtureType>({
   // An option rather than a fixture, so a describe block can ask for one with
   // `test.use({ customerOrder: true })` and every test in it gets it.
   customerOrder: [false, { option: true }],
+  orderMarket: [null, { option: true }],
 
   /**
    * One order per test, never shared.
@@ -342,8 +365,10 @@ export const test = base.extend<FixtureType>({
    * instead of the payment step, so a second test reusing it would assert
    * against the wrong screen. That rules out minting in `beforeAll`.
    */
-  newPaymentsOrder: async ({ customerOrder }, use) => {
-    await use(await mintOrder({ asCustomer: customerOrder }))
+  newPaymentsOrder: async ({ customerOrder, orderMarket }, use) => {
+    await use(
+      await mintOrder({ asCustomer: customerOrder, market: orderMarket }),
+    )
   },
 
   /**
