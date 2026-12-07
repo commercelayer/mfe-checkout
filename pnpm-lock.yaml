@@ -16,8 +16,8 @@ importers:
         specifier: ^6.42.0
         version: 6.47.0
       '@commercelayer/core-components':
-        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c
-        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c
+        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead
+        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead
       '@commercelayer/js-auth':
         specifier: ^7.4.2
         version: 7.4.2
@@ -25,11 +25,11 @@ importers:
         specifier: ^2.8.5
         version: 2.8.5
       '@commercelayer/react-components':
-        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@727f67c
-        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@727f67c(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2bdcead
+        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2bdcead(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@commercelayer/react-hooks-components':
-        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@727f67c
-        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@727f67c(react@19.3.1)
+        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2bdcead
+        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2bdcead(react@19.3.1)
       '@commercelayer/sdk':
         specifier: 8.0.2
         version: 8.0.2
@@ -132,6 +132,9 @@ packages:
 
   '@adyen/adyen-web@6.47.0':
     resolution: {integrity: sha512-GK4bH0CZA7NMRW3G71U5jT6IhWxdlgxsYnfc2660kD044s7RiykztfzJyU7MAPuHA5GKAJp3dfWoNgcefrGYhw==}
+
+  '@adyen/adyen-web@6.49.0':
+    resolution: {integrity: sha512-wpRFgBwuyP7k2qXY5dopf+5KndgL9pajGo1GX2+vT6ArAU2e0G/SOKfKJoZjEtjF/kM9M/Prr+xeJZ9XwaYo4g==}
 
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
@@ -240,31 +243,34 @@ packages:
   '@braintree/wrap-promise@2.1.0':
     resolution: {integrity: sha512-UIrJB+AfKU0CCfbMoWrsGpd2D/hBpY/SGgFI6WRHPOwhaZ3g9rz1weiJ6eb6L9KgVyunT7s2tckcPkbHw+NzeA==}
 
-  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c':
-    resolution: {integrity: sha512-sK+tao7Eps02Z9xkNfKHBQ6GhBUHjJ7SVVRe8iq02yaCw1Dt6U8aUlujma5zTiFHXd+/I8RzsthKO90BwFF6mA==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c}
-    version: 5.0.11
+  '@checkout.com/checkout-web-components@1.14.0':
+    resolution: {integrity: sha512-1AgCVNkfcnF8JjG6dzfzC3Z2OIIghREv2LOFxiywUQEQt23uV4D6t1r3rTi5Nzil0qofol1AoDh+TCxXGY3KUQ==}
+
+  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead':
+    resolution: {integrity: sha512-mD8qjeybZr6ub1zG3Tohyd9ZQTxAWQBQDB+bSZihj2QKRCRfM7T6DklHSKBFIeaDFLPsGg282HzW47C42F8tGA==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead}
+    version: 5.0.16
 
   '@commercelayer/js-auth@7.4.2':
     resolution: {integrity: sha512-ifRcoAL1R7o5AU5w4bgmSnNMEWXDc11A+yZwAAZMEkAYrrsaud1X/3xmgY1e0yIXK8AAdIiqfW/Rm/4DdWwAQA==}
     engines: {node: '>=20.0.0'}
 
-  '@commercelayer/js-auth@8.0.2':
-    resolution: {integrity: sha512-xwQWXuYtW6PBehzJoeI8fgmSnE79xPR4yK/SrevZwBERG0xLaCDPsihw684Ri1m5PMbHH/k1AwqncXpyu45OiQ==}
+  '@commercelayer/js-auth@8.1.1':
+    resolution: {integrity: sha512-2rtDgVAgRzOjsDB+h+RRiZQDh5iG8GfvbU+edFdqfhWvkGvrGa6Af8BV62kkpKSyJEW4tzg7Jj/3Wcllb359WQ==}
     engines: {node: '>=20.0.0'}
 
   '@commercelayer/organization-config@2.8.5':
     resolution: {integrity: sha512-qGdC9JnxLdris2ux/HFRL+yl4uZlXGN0cdclZnU5OeLkCydqrZx/ld4zR4xqyhznq/QSfnXcTN6YOeXe7eIHFA==}
     engines: {node: '>=18', pnpm: '>=7'}
 
-  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@727f67c':
-    resolution: {integrity: sha512-iVdeu6XCQ7uUtVB2EQiEOFCh0mqqMFvAfG22hLw6DiqmcexGIXOHyX3x773NSTGsuwo+em7RB3dLG34f5JpgRA==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@727f67c}
-    version: 5.0.11
+  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2bdcead':
+    resolution: {integrity: sha512-DpNmvNdoGNLN5Uzk8f5kT63uNiMhhg9XXtx2P+CWYQZjeCFIdYSwrksjRH4JJgOb9ewedBwX/9FTI+aLW5IU5Q==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2bdcead}
+    version: 5.0.16
     peerDependencies:
       react: '>=19.0.0'
 
-  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@727f67c':
-    resolution: {integrity: sha512-TOCOuFGRTK24nOsRR0na3Lpj+BNjgcnUbhwKJcp8vgu2zhSihexaaqoo3+NNTxvDI7IuWLlnobDJUyj8/YAflA==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@727f67c}
-    version: 5.0.11
+  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2bdcead':
+    resolution: {integrity: sha512-pfrOSMJLRNRF/5DToIswv0gtLCWGvkiFv2PEZFKmH0CvF0JBHVAnERMJmdwKPueXk6fXTcgtVKnMnoVgxp9Xww==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2bdcead}
+    version: 5.0.16
     peerDependencies:
       react: '>=19.0.0'
 
@@ -837,8 +843,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  braintree-web@3.147.0:
-    resolution: {integrity: sha512-0c/7LAYQfWThr5E40B6diBav6AY2Z0vixQy3MLxeZn/q+lwns8NpkVl5H1c4Tw607lk9Y7tC1zwmyGmJ3uhA/w==}
+  braintree-web@3.148.0:
+    resolution: {integrity: sha512-z+gKO37jvT05djIphEl4aygGhwUVZvgzRKSR0JPAPDie0N9NtpBs5nl/159XQ9R7q9aQHy7GuvImYZhFgGB5hw==}
     engines: {npm: '>11.7.0'}
 
   camelcase@5.3.1:
@@ -881,6 +887,9 @@ packages:
 
   credit-card-type@10.2.0:
     resolution: {integrity: sha512-1bChi7rCJki1/EML5yYy6uVV6mE21/qFUJCTiDUfq4zl3kjXVqLTDd/wI1+Yqk4NlR4fNTJXj6tLEpECWrlY7w==}
+
+  credit-card-type@10.3.1:
+    resolution: {integrity: sha512-mmHHMrNofu9WF/U1qlZTuzoEixmT7robK7s26ut8HgrjxXVPRWGlVb1l6K+fDNLJdShc4zv4ml+ZE5KwKHpZMA==}
 
   cron-parser@5.10.2:
     resolution: {integrity: sha512-JfAYMY0LZaWQTuict8PhtF/ksSnq8xefSDmQUnnoqvkPYkU/y3UP0DTWzJKFBz0P1IXsDG8q0vY3zHkoFZOhvw==}
@@ -1457,6 +1466,16 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
+  '@adyen/adyen-web@6.49.0':
+    dependencies:
+      '@paypal/paypal-js': 11.3.0
+      '@types/applepayjs': 14.0.9
+      '@types/googlepay': 0.7.13
+      classnames: 2.5.1
+      preact: 10.29.8
+    transitivePeerDependencies:
+      - preact-render-to-string
+
   '@alloc/quick-lru@5.3.0': {}
 
   '@babel/runtime@7.29.10': {}
@@ -1526,33 +1545,36 @@ snapshots:
 
   '@braintree/wrap-promise@2.1.0': {}
 
-  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c':
+  '@checkout.com/checkout-web-components@1.14.0': {}
+
+  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead':
     dependencies:
-      '@commercelayer/js-auth': 8.0.2
+      '@commercelayer/js-auth': 8.1.1
       '@commercelayer/sdk': 8.0.2
 
   '@commercelayer/js-auth@7.4.2': {}
 
-  '@commercelayer/js-auth@8.0.2': {}
+  '@commercelayer/js-auth@8.1.1': {}
 
   '@commercelayer/organization-config@2.8.5':
     dependencies:
       '@commercelayer/js-auth': 7.4.2
       merge-anything: 5.1.7
 
-  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@727f67c(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2bdcead(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@adyen/adyen-web': 6.47.0
-      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c
+      '@adyen/adyen-web': 6.49.0
+      '@checkout.com/checkout-web-components': 1.14.0
+      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead
       '@commercelayer/organization-config': 2.8.5
-      '@commercelayer/react-hooks-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@727f67c(react@19.3.1)
+      '@commercelayer/react-hooks-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2bdcead(react@19.3.1)
       '@commercelayer/sdk': 8.0.2
       '@paypal/paypal-js': 11.3.0
       '@stripe/react-stripe-js': 6.12.0(@stripe/stripe-js@9.17.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stripe/stripe-js': 9.17.0
       '@tanstack/react-table': 8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/iframe-resizer': 4.0.0
-      braintree-web: 3.147.0
+      braintree-web: 3.148.0
       frames-react: 1.2.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       iframe-resizer: 4.3.11
       rapid-form: 5.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1561,9 +1583,9 @@ snapshots:
       - preact-render-to-string
       - react-dom
 
-  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@727f67c(react@19.3.1)':
+  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2bdcead(react@19.3.1)':
     dependencies:
-      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@727f67c
+      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2bdcead
       react: 19.3.1
       swr: 2.5.1(react@19.3.1)
 
@@ -2030,7 +2052,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.33: {}
 
-  braintree-web@3.147.0:
+  braintree-web@3.148.0:
     dependencies:
       '@braintree/asset-loader': 2.1.0
       '@braintree/browser-detection': 2.1.0
@@ -2042,7 +2064,7 @@ snapshots:
       '@braintree/wrap-promise': 2.1.0
       '@paypal/fastlane-sdk-loader': 1.2.1
       card-validator: 10.0.3
-      credit-card-type: 10.2.0
+      credit-card-type: 10.3.1
       framebus: 6.2.0
       inject-stylesheet: 7.1.0
       promise-polyfill: 8.2.3
@@ -2080,6 +2102,8 @@ snapshots:
   cookie@1.1.1: {}
 
   credit-card-type@10.2.0: {}
+
+  credit-card-type@10.3.1: {}
 
   cron-parser@5.10.2:
     dependencies:
