@@ -6,7 +6,7 @@
  *
  *   pnpm np:order              -> /<orderId>?accessToken=<jwt>
  *   pnpm np:gift-card 25       -> <CODE>
- *   node scripts/new-payments.mjs customer -> {"email":…,"password":…}
+ *   node scripts/new-payments.mjs customer -> <email>
  *
  * To pipe the result, call node directly:
  *
@@ -31,7 +31,6 @@
 // reuses the env the Playwright config resolved, and re-resolves only when the
 // caller changes a value, so an override such as a fresh customer still wins.
 import "varlock/auto-load"
-import { randomBytes } from "node:crypto"
 import { authenticate } from "@commercelayer/js-auth"
 import { CommerceLayer } from "@commercelayer/sdk"
 
@@ -259,15 +258,21 @@ async function createGiftCard(amountArg) {
  * removed by any token — so on the shared customer every run would add one
  * more for good. A customer per run keeps that to one wallet each, and never
  * puts a card in front of a test that expects none.
+ *
+ * The password comes in through PAYMENT_SETTINGS_CUSTOMER_PASSWORD and only the
+ * email is printed: the caller already knows the password, so it never has to
+ * travel through stdout, where it would end up in a terminal or a CI log.
  */
 async function createCustomer() {
   const cl = client(await integrationToken())
   const email = `e2e-payment-settings-${Date.now()}-${randomCode().toLowerCase()}@example.com`
-  const password = randomBytes(18).toString("base64url")
-  await cl.customers.create({ email, password })
+  await cl.customers.create({
+    email,
+    password: required("PAYMENT_SETTINGS_CUSTOMER_PASSWORD"),
+  })
 
   console.error(`\ncustomer ${email}\n`)
-  console.log(JSON.stringify({ email, password }))
+  console.log(email)
 }
 
 /**
@@ -307,7 +312,7 @@ try {
           "  pnpm np:order:customer     the same, signed in as PAYMENT_SETTINGS_CUSTOMER_EMAIL\n" +
           "  pnpm np:gift-card <amount> mint an active gift card, print its code\n" +
           "  node scripts/new-payments.mjs customer\n" +
-          "                             create a customer with a password, print {email, password}",
+          "                             create a customer with PAYMENT_SETTINGS_CUSTOMER_PASSWORD, print its email",
       )
   }
 } catch (error) {

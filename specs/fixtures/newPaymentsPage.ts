@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process"
+import { randomBytes } from "node:crypto"
 import path from "node:path"
 import { promisify } from "node:util"
 import {
@@ -152,17 +153,17 @@ async function mintOrder({
  * The environment `new-payments.mjs` signs in with, pointed at a customer
  * created for this test alone. The process environment takes precedence over
  * .env.schema when the script loads it, so these win.
+ *
+ * The password is chosen here and handed to the script, which prints only the
+ * email back: a password read from stdout would also be one written to it.
  */
 async function freshCustomerEnv(): Promise<NodeJS.ProcessEnv> {
-  const { email, password } = JSON.parse(await mint(["customer"])) as {
-    email: string
-    password: string
-  }
-  return {
+  const env = {
     ...process.env,
-    PAYMENT_SETTINGS_CUSTOMER_EMAIL: email,
-    PAYMENT_SETTINGS_CUSTOMER_PASSWORD: password,
+    PAYMENT_SETTINGS_CUSTOMER_PASSWORD: randomBytes(18).toString("base64url"),
   }
+  const email = await mint(["customer"], env)
+  return { ...env, PAYMENT_SETTINGS_CUSTOMER_EMAIL: email }
 }
 
 function client(accessToken: string): CommerceLayerClient {
