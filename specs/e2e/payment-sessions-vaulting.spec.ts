@@ -38,9 +38,9 @@ test.describe("saving a card on the payment_sessions model", {
    * Each confirmation of a typed card creates a new Stripe PaymentMethod, and
    * Commerce Layer deduplicates wallets on the `pm_` token rather than on the
    * card's fingerprint, so the same test card becomes one more wallet per run.
-   * A wallet linked to a payment session cannot be deleted (423, the
-   * association is `restrict_with_exception`), and a customer token may not
-   * send `_cancel` (it is prohibited for sales-channel tokens). Adyen does not
+   * A wallet linked to a payment session cannot be deleted (the API answers
+   * 423), and a customer token may not send `_cancel` (it is prohibited for
+   * sales-channel tokens). Adyen does not
    * have the problem: the same card comes back with the same stored token and
    * the existing wallet is reused.
    *

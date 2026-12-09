@@ -196,7 +196,7 @@ Three things are decided here, and are worth ruling out before blaming the libra
   outlets; a control that silently does nothing is normally a missing outlet.
 
 For what the API itself does — how a session is sized, in what order authorizations run,
-how `payment_status` is derived — the Rails monolith is the authority. The SDK types and
+how `payment_status` is derived — trust the API's actual responses. The SDK types and
 the public docs have each been found wrong on this.
 
 <!-- BEGIN:nextjs-agent-rules -->
