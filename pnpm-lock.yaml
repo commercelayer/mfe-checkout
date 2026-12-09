@@ -15,8 +15,8 @@ importers:
         specifier: ^6.42.0
         version: 6.49.0
       '@commercelayer/core-components':
-        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02
-        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02
+        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318
+        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318
       '@commercelayer/js-auth':
         specifier: ^7.4.2
         version: 7.4.2
@@ -24,11 +24,11 @@ importers:
         specifier: ^2.8.5
         version: 2.8.5
       '@commercelayer/react-components':
-        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2193f02
-        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2193f02(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@a8ad318
+        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@a8ad318(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@commercelayer/react-hooks-components':
-        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2193f02
-        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2193f02(react@19.3.1)
+        specifier: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@a8ad318
+        version: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@a8ad318(react@19.3.1)
       '@commercelayer/sdk':
         specifier: 8.0.5
         version: 8.0.5
@@ -242,8 +242,8 @@ packages:
   '@checkout.com/checkout-web-components@1.14.0':
     resolution: {integrity: sha512-1AgCVNkfcnF8JjG6dzfzC3Z2OIIghREv2LOFxiywUQEQt23uV4D6t1r3rTi5Nzil0qofol1AoDh+TCxXGY3KUQ==}
 
-  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02':
-    resolution: {integrity: sha512-/R5q9ugYWuGshCYNyPFNyNpDHC2upDJzXiHAcWM1VqbgeXQh5EkAnK57RpSf0sFDIm/rc6328vy+eJLPDB30Ag==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02}
+  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318':
+    resolution: {integrity: sha512-/R5q9ugYWuGshCYNyPFNyNpDHC2upDJzXiHAcWM1VqbgeXQh5EkAnK57RpSf0sFDIm/rc6328vy+eJLPDB30Ag==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318}
     version: 5.0.16
 
   '@commercelayer/js-auth@7.4.2':
@@ -258,14 +258,14 @@ packages:
     resolution: {integrity: sha512-qGdC9JnxLdris2ux/HFRL+yl4uZlXGN0cdclZnU5OeLkCydqrZx/ld4zR4xqyhznq/QSfnXcTN6YOeXe7eIHFA==}
     engines: {node: '>=18', pnpm: '>=7'}
 
-  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2193f02':
-    resolution: {integrity: sha512-7hUyxb+KmyBJ+YQdsxc68wqsMcIQuY1yEAMd9o9hp8+zlN/Cty/Ftu3yJ7vz68r8zB+UpWRfmILgKVDR1DTiww==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2193f02}
+  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@a8ad318':
+    resolution: {integrity: sha512-sHltqvy7kzonxDQvh8NQI9hV9jCHK3fuP9S0iaizjWikqeVOjCCXUuPfATdB1e/gsLJUDUZo7cV6wpzv5F9OZg==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@a8ad318}
     version: 5.0.16
     peerDependencies:
       react: '>=19.0.0'
 
-  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2193f02':
-    resolution: {integrity: sha512-TSEk9p5BZ0n+6vDTwOCED9Brr6V1mnSVVmAec1MaTzASHkPV4RiXRE5YeiuHnvJTFUhdTE+Ng4IddVzo5YZqTA==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2193f02}
+  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@a8ad318':
+    resolution: {integrity: sha512-c/cxCsOpioYgsM7rzKX4AVd/45JfuQXbBaDrIElq6kaEvZO11GQIJjLEC6aDlCHBA1vR/bCIfSJLhxfndH2qNw==, tarball: https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@a8ad318}
     version: 5.0.16
     peerDependencies:
       react: '>=19.0.0'
@@ -1527,7 +1527,7 @@ snapshots:
 
   '@checkout.com/checkout-web-components@1.14.0': {}
 
-  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02':
+  '@commercelayer/core-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318':
     dependencies:
       '@commercelayer/js-auth': 8.1.1
       '@commercelayer/sdk': 8.0.5
@@ -1541,13 +1541,13 @@ snapshots:
       '@commercelayer/js-auth': 7.4.2
       merge-anything: 5.1.7
 
-  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@2193f02(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@commercelayer/react-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-components@a8ad318(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@adyen/adyen-web': 6.49.0
       '@checkout.com/checkout-web-components': 1.14.0
-      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02
+      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318
       '@commercelayer/organization-config': 2.8.5
-      '@commercelayer/react-hooks-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2193f02(react@19.3.1)
+      '@commercelayer/react-hooks-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@a8ad318(react@19.3.1)
       '@commercelayer/sdk': 8.0.5
       '@paypal/paypal-js': 11.3.0
       '@stripe/react-stripe-js': 6.12.0(@stripe/stripe-js@9.17.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1563,9 +1563,9 @@ snapshots:
       - preact-render-to-string
       - react-dom
 
-  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@2193f02(react@19.3.1)':
+  '@commercelayer/react-hooks-components@https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/react-hooks-components@a8ad318(react@19.3.1)':
     dependencies:
-      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@2193f02
+      '@commercelayer/core-components': https://pkg.pr.new/commercelayer/commercelayer-react-components/@commercelayer/core-components@a8ad318
       react: 19.3.1
       swr: 2.5.1(react@19.3.1)
 
