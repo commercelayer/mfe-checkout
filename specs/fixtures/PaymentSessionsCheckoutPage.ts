@@ -818,6 +818,25 @@ export class PaymentSessionsCheckoutPage {
   }
 
   /**
+   * Open a row of the Drop-in's method list, and make sure it is the one open.
+   *
+   * The Drop-in opens its first row on its own, with an animation, and every
+   * row below it moves while it does. A click with `force: true` skips
+   * Playwright's stability check, so a click issued in that window lands on
+   * whatever has slid under the point by then: on CI, Google Pay's row instead
+   * of Klarna's, which disables the place button, or no row at all, which
+   * leaves the card open. So the row is clicked once it has stopped moving, and
+   * clicked again until it reports itself selected.
+   */
+  private async openAdyenRow(option: Locator): Promise<void> {
+    await expect(async () => {
+      await waitUntilStill(option)
+      await option.click({ force: true })
+      await expect(option).toBeChecked({ timeout: 2_000 })
+    }).toPass({ timeout: 30_000 })
+  }
+
+  /**
    * PayPal's row in the Drop-in's method list.
    *
    * A radio, like every other method: the Drop-in offers cards and PayPal at
@@ -881,7 +900,7 @@ export class PaymentSessionsCheckoutPage {
       this.adyenPayPalOption,
       "the Drop-in offered no PayPal row — check that PayPal is enabled on the Adyen account",
     ).toBeVisible({ timeout: 30_000 })
-    await this.adyenPayPalOption.click({ force: true })
+    await this.openAdyenRow(this.adyenPayPalOption)
     await expect(this.adyenPayPalButton).toBeVisible({ timeout: 60_000 })
   }
 
@@ -913,7 +932,7 @@ export class PaymentSessionsCheckoutPage {
       this.adyenGooglePayOption,
       "the Drop-in offered no Google Pay row — check isReadyToPay() in this browser and that Google Pay is enabled on the Adyen account",
     ).toBeVisible({ timeout: 30_000 })
-    await this.adyenGooglePayOption.click({ force: true })
+    await this.openAdyenRow(this.adyenGooglePayOption)
     await expect(this.adyenGooglePayButton).toBeVisible({ timeout: 60_000 })
     await waitUntilStill(this.adyenGooglePayButton)
   }
@@ -989,7 +1008,7 @@ export class PaymentSessionsCheckoutPage {
    */
   async selectAdyenNewCard(): Promise<void> {
     await expect(this.adyenNewCardOption).toBeVisible({ timeout: 30_000 })
-    await this.adyenNewCardOption.click({ force: true })
+    await this.openAdyenRow(this.adyenNewCardOption)
   }
 
   /**
@@ -1065,7 +1084,7 @@ export class PaymentSessionsCheckoutPage {
       this.adyenKlarnaOption,
       "the Drop-in offered no Klarna row — check that Klarna is enabled on the Adyen account for this market and currency",
     ).toBeVisible({ timeout: 30_000 })
-    await this.adyenKlarnaOption.click({ force: true })
+    await this.openAdyenRow(this.adyenKlarnaOption)
   }
 
   /**
@@ -1098,15 +1117,21 @@ export class PaymentSessionsCheckoutPage {
     await this.page.waitForURL(/payments\.playground\.klarna\.com/, {
       timeout: 30_000,
     })
-    await this.page
-      .getByRole("button", { name: "Pay with Klarna" })
-      .click({ timeout: 30_000 })
+    // Klarna sometimes asks the shopper to pick a plan first ("Choose how to
+    // pay"), and sometimes goes straight to the confirmation.
+    const pay = this.page.getByRole("button", { name: "Pay with Klarna" })
+    const choosePlan = this.page.getByText(/choose how to pay/i).first()
+    await expect(pay.or(choosePlan)).toBeVisible({ timeout: 30_000 })
+    if (await choosePlan.isVisible()) {
+      await this.page.getByRole("button", { name: "Continue" }).click()
+    }
+    await pay.click({ timeout: 30_000 })
   }
 
   /** Go back to the card row, which puts collection back on our own button. */
   async selectAdyenCard(): Promise<void> {
     await expect(this.adyenCardOption).toBeVisible({ timeout: 30_000 })
-    await this.adyenCardOption.click({ force: true })
+    await this.openAdyenRow(this.adyenCardOption)
   }
 
   /**
