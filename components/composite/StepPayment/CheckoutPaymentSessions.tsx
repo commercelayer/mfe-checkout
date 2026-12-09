@@ -112,10 +112,13 @@ interface Props {
  * placed outside would show an empty box on every order that is not on this
  * model.
  *
- * `payment_setting_manuals`, `payment_setting_adyens`,
- * `payment_setting_stripes` and `payment_setting_braintrees` are implemented —
- * other settings are skipped by `<PaymentSetting>` rather than rendered inert,
- * and so is a setting that is disabled or whose gateway carries no `public_key`.
+ * A form is mounted below for `payment_setting_adyens`,
+ * `payment_setting_stripes`, `payment_setting_braintrees`,
+ * `payment_setting_paypals` and `payment_setting_checkout_coms`;
+ * `payment_setting_manuals` needs none. Settings the library does not
+ * implement are skipped by `<PaymentSetting>` rather than rendered inert, and
+ * so is a setting that is disabled or that lacks the credential its gateway
+ * needs.
  */
 /**
  * Where a gateway sends the shopper back after a redirect.
