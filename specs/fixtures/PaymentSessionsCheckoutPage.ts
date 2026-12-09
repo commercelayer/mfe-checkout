@@ -184,6 +184,30 @@ async function typeCheckoutComField(
  * cleared first, since a truncated attempt is still in there. Bounded, because
  * a field that will not accept a value should fail as itself rather than spin.
  */
+/**
+ * Wait until an element stops moving.
+ *
+ * The Drop-in opens a method's row with an animation, and the row's content is
+ * visible before the row has finished growing. A click with `force: true`
+ * skips Playwright's own stability check, so a click issued in that window
+ * lands on whatever has slid under the point by then: for Google Pay, the
+ * Klarna row below it.
+ */
+async function waitUntilStill(locator: Locator): Promise<void> {
+  let previous: string | undefined
+  await expect
+    .poll(
+      async () => {
+        const box = JSON.stringify(await locator.boundingBox())
+        const still = box !== "null" && box === previous
+        previous = box
+        return still
+      },
+      { intervals: [100], timeout: 10_000 },
+    )
+    .toBe(true)
+}
+
 async function typeStripeField(input: Locator, value: string): Promise<void> {
   await expect(input).toBeVisible({ timeout: 30_000 })
   const digits = (text: string): string => text.replace(/[^0-9]/g, "")
@@ -879,7 +903,7 @@ export class PaymentSessionsCheckoutPage {
       .first()
   }
 
-  /** Open Google Pay's row and wait for its button to render. */
+  /** Open Google Pay's row and wait for its button to render and settle. */
   async selectAdyenGooglePay(): Promise<void> {
     await expect(this.adyenDropin).toBeVisible({ timeout: 30_000 })
     // Named, because the timeout that follows otherwise reads as a broken
@@ -891,6 +915,7 @@ export class PaymentSessionsCheckoutPage {
     ).toBeVisible({ timeout: 30_000 })
     await this.adyenGooglePayOption.click({ force: true })
     await expect(this.adyenGooglePayButton).toBeVisible({ timeout: 60_000 })
+    await waitUntilStill(this.adyenGooglePayButton)
   }
 
   /**
