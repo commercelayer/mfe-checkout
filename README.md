@@ -260,14 +260,14 @@ You don't need to configure anything in the Checkout application: an order is bo
 
 If the order is on the payment settings model, the payment step lists the order's available payment settings, and creates a payment session when the customer selects one. Disabled payment settings are not listed. A payment setting that lacks the public credential its gateway needs in the browser (for example, the Adyen public key) is not listed either.
 
-| Payment setting | Supported payment methods                                         | Customer wallet |
-| --------------- | ----------------------------------------------------------------- | --------------- |
-| Adyen           | Credit card / PayPal / Google Pay / Apple Pay / Klarna            | &check;         |
-| Braintree       | Credit card / PayPal / Google Pay / Apple Pay                     | &check;         |
-| Checkout.com    | Credit card / Google Pay                                          | &check;         |
-| PayPal          | PayPal                                                            | &check;         |
-| Stripe          | Payment methods enabled in the Stripe dashboard (Payment Element) | &check;         |
-| Manual          | Manual payment                                                    | &cross;         |
+| Payment setting | Supported payment methods                                                    | Customer wallet |
+| --------------- | ---------------------------------------------------------------------------- | --------------- |
+| Adyen           | Credit card / PayPal / Google Pay / Apple Pay [\*](#apple-pay-note) / Klarna | &check;         |
+| Braintree       | Credit card / PayPal / Google Pay / Apple Pay [\*](#apple-pay-note)          | &check;         |
+| Checkout.com    | Credit card / Google Pay                                                     | &check;         |
+| PayPal          | PayPal                                                                       | &check;         |
+| Stripe          | Payment methods enabled in the Stripe dashboard (Payment Element)            | &check;         |
+| Manual          | Manual payment                                                               | &cross;         |
 
 On this model:
 
@@ -277,7 +277,8 @@ On this model:
 - **Single payment setting**: if only one payment setting is available, the Checkout application selects it automatically.
 - **Thank you page**: shows one row for each payment session, with the amount it paid. The payment method row names the card (with its last digits) or the wallet. Gift cards show only their last four characters.
 
-> Apple Pay through Adyen and Braintree works only if the domains you serve the Checkout application from are registered for Apple Pay on your gateway account. If you deploy your own copy, register your domains or remove Apple Pay from the payment step. Apple Pay through Checkout.com is not offered at the moment.
+<a name="apple-pay-note"></a>
+> \* On the hosted version, Apple Pay is available only through Stripe: it is the only gateway the hosted checkout's domain is registered with for Apple Pay. To offer Apple Pay through Adyen or Braintree, deploy your own copy of the Checkout application and register its domains for Apple Pay on your gateway account, with your own certificates. Apple Pay through Checkout.com is not offered at the moment.
 
 #### Logged customers
 
