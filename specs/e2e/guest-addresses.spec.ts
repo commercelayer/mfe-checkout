@@ -310,7 +310,14 @@ test.describe("with customer email and shipping country code lock", () => {
 
     await checkoutPage.clickStep("Customer")
 
-    await checkoutPage.checkBillingAddress({ ...euAddress, country_code: "FR" })
+    // The Italian province does not survive the move to France: the state field is
+    // emptied with the country, and an emptied field is saved as "" rather than left
+    // out, which used to keep "GE" on a French address.
+    await checkoutPage.checkBillingAddress({
+      ...euAddress,
+      country_code: "FR",
+      state_code: "",
+    })
     await checkoutPage.checkShippingAddress(shippingAddress)
 
     await checkoutPage.save("Customer")
