@@ -89,6 +89,8 @@ The Checkout application supports [SKU options](https://docs.commercelayer.io/de
 
 The Checkout application supports [gift cards](https://docs.commercelayer.io/developers/v/api-reference/gift_cards) and [coupon](https://docs.commercelayer.io/developers/v/api-reference/coupons) codes (just fill in the related field in the order summary). You can use a gift card or coupon to pay — in total or in part — for the order. A single gift card and a coupon code can also be used together to pay for the same order.
 
+On orders on the [payment settings](#payment-settings) model, the order summary field accepts coupon codes only: gift cards are applied in the payment step, where customers can use more than one.
+
 #### Bundles
 
 The Checkout application supports [bundles](https://docs.commercelayer.io/developers/v/api-reference/bundles) and shows them as a single item both in the order summary and within the _Delivery_ step. The SKUs belonging to bundles may still be split across more than one shipment, based on their availability and the selected inventory model strategy.
@@ -229,6 +231,13 @@ In the case of digital product purchases (i.e. SKUs with the `do_not_ship` flag 
 
 Here is where customers select a payment method and place the order.
 
+The Checkout application supports both payment models of the Commerce Layer API:
+
+- **Payment methods**: payment gateways and payment methods, with a payment source created on the order. This is the model described in the table below.
+- **Payment settings**: [payment settings](https://docs.commercelayer.io/core-api-reference/2026-05/payment_settings) and payment sessions, available from [API version `2026-05`](https://docs.commercelayer.io/core-api-reference/2026-05#previous-version-diff). See [Payment settings](#payment-settings).
+
+You don't need to configure anything in the Checkout application: an order is bound to one model for its whole life, and the Checkout application reads the model from the order and shows the matching payment step.
+
 > We're working to make all the [payment gateways](https://docs.commercelayer.io/developers/v/how-tos/payments) supported by Commerce Layer available out-of-the-box in the Checkout application. [External payments](https://docs.commercelayer.io/developers/v/how-tos/payments/external-payments) are not supported by the Checkout application at the moment. For all the other gateways information please refer to the table below.
 
 | Payment gateway                                                                                 | Supported payment methods                                                                                                                               | Customer wallet |
@@ -246,6 +255,29 @@ Here is where customers select a payment method and place the order.
 > When using PayPal via Adyen please make sure to properly [set up third-party access](https://docs.adyen.com/payment-methods/paypal/web-drop-in#grant-api-access) on your PayPal first.
 
 > Adyen Payments API supported by the Checkout application are from `v68` to `v71`. Make sure that your Adyen payment gateway is configured properly on Commerce Layer.
+
+#### Payment settings
+
+If the order is on the payment settings model, the payment step lists the order's available payment settings, and creates a payment session when the customer selects one. Disabled payment settings are not listed. A payment setting that lacks the public credential its gateway needs in the browser (for example, the Adyen public key) is not listed either.
+
+| Payment setting | Supported payment methods                                         | Customer wallet |
+| --------------- | ----------------------------------------------------------------- | --------------- |
+| Adyen           | Credit card / PayPal / Google Pay / Apple Pay / Klarna            | &check;         |
+| Braintree       | Credit card / PayPal / Google Pay / Apple Pay                     | &check;         |
+| Checkout.com    | Credit card / Google Pay                                          | &check;         |
+| PayPal          | PayPal                                                            | &check;         |
+| Stripe          | Payment methods enabled in the Stripe dashboard (Payment Element) | &check;         |
+| Manual          | Manual payment                                                    | &cross;         |
+
+On this model:
+
+- **Gift cards** are applied in the payment step. Customers can apply one or more gift cards, and pay the remaining amount with the selected payment setting. If the gift cards cover the whole order, no payment setting is needed. Customers can remove a gift card at any time.
+- **Customer wallet**: with a customer token, customers can save the payment method for future orders. On Stripe, Braintree, Checkout.com and PayPal the Checkout application shows a checkbox. On Adyen the Drop-in shows its own option and the saved cards.
+- **Wallet buttons** (PayPal, Google Pay, Apple Pay) pay through their own button, instead of the "Place order" button. The privacy and terms checkbox must be accepted first, if present.
+- **Single payment setting**: if only one payment setting is available, the Checkout application selects it automatically.
+- **Thank you page**: shows one row for each payment session, with the amount it paid. The payment method row names the card (with its last digits) or the wallet. Gift cards show only their last four characters.
+
+> Apple Pay through Adyen and Braintree works only if the domains you serve the Checkout application from are registered for Apple Pay on your gateway account. If you deploy your own copy, register your domains or remove Apple Pay from the payment step. Apple Pay through Checkout.com is not offered at the moment.
 
 #### Logged customers
 
