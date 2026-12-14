@@ -1,3 +1,32 @@
+# [7.1.0](https://github.com/commercelayer/mfe-checkout/compare/v7.0.2...v7.1.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **dev:** invalidate the webpack cache when react-components local mode changes ([93ab8ac](https://github.com/commercelayer/mfe-checkout/commit/93ab8ac7dbed9e4cebcdd50a14e606898d26b1eb))
+* improve payment setting boxes style ([c07f42d](https://github.com/commercelayer/mfe-checkout/commit/c07f42d7fb3cbfe953af33becd91943a0327a82f))
+* keep the fresh customer's password out of the fixture script's output ([fb7f2be](https://github.com/commercelayer/mfe-checkout/commit/fb7f2bea53b865998245c784f61a9978dbf779b5))
+* keep the payment step open when a gift card changes the payment sessions and show payment_sessions.payment_instrument in thank you page ([30ee48f](https://github.com/commercelayer/mfe-checkout/commit/30ee48f5d731f0c2c0b7ab054b895aa0854da749))
+* keep the payment step open when a reused payment session is in place ([c7dc081](https://github.com/commercelayer/mfe-checkout/commit/c7dc0814c6340cf7c7ff48a94c72c432ed0e16f2))
+* show gift cards errors and payments recap in thank you page ([0e1b2d1](https://github.com/commercelayer/mfe-checkout/commit/0e1b2d1be4fcd73e2419a111755726bf63654ee9))
+
+
+### Features
+
+* add Braintree card, Apple Pay and PayPal payment sessions and a translated payment setting selection error ([b7ea06d](https://github.com/commercelayer/mfe-checkout/commit/b7ea06dc0b7d52069ee63e18918a703adabed75f))
+* add gift card payment sessions components and e2e test coverage ([cb48ef7](https://github.com/commercelayer/mfe-checkout/commit/cb48ef74d0393705e7c7bf8e2b2fe441dcfb62c0))
+* offer Adyen cards and wallets on the payment_sessions checkout ([e4803f8](https://github.com/commercelayer/mfe-checkout/commit/e4803f8c087fe859bed0ab0c58c5c0c94c3016dd))
+* offer card saving on Stripe and cover vaulting with e2e tests ([799c6fa](https://github.com/commercelayer/mfe-checkout/commit/799c6fa5856af3303c37ecc5f83b721d84248648))
+* offer Google Pay through Braintree beside the card fields ([f966694](https://github.com/commercelayer/mfe-checkout/commit/f966694c8e8fa27f4ea5959600f53fe0560cebed))
+* offer Google Pay through Checkout.com on the payment_sessions model ([ada4407](https://github.com/commercelayer/mfe-checkout/commit/ada4407abd44e6b89020b5b17fd17bc97b77b9cd))
+* offer Klarna through Adyen and cover it with e2e tests ([8f272ee](https://github.com/commercelayer/mfe-checkout/commit/8f272eea6c7d9250885b268c7d8ed7521d58cea7))
+* offer the PayPal payment setting through PayPal's own button ([d1268ae](https://github.com/commercelayer/mfe-checkout/commit/d1268ae02ad49a51323453176838a2a8c8d61fbc))
+* pay with Checkout.com cards on the payment_sessions model ([345a639](https://github.com/commercelayer/mfe-checkout/commit/345a6392de749da111671c8ddf6eece43e3a6260))
+* render Stripe's Payment Element in the payment_sessions checkout ([e8ba2a3](https://github.com/commercelayer/mfe-checkout/commit/e8ba2a330e123608812bb42e55f6e6c8e24a45a5))
+* select the only payment setting on payment_sessions orders ([38e19f3](https://github.com/commercelayer/mfe-checkout/commit/38e19f336bf925b1bec0dbada95f16f9a7c5f6bd))
+* show a loader while a payment setting loads ([538ef6e](https://github.com/commercelayer/mfe-checkout/commit/538ef6e8dce37c14cdebd7cc54c760aeb3709489))
+* word the save checkbox as a payment method outside Stripe ([e36ebfd](https://github.com/commercelayer/mfe-checkout/commit/e36ebfd9b95e0352f205755fd699a6d057679af8))
+
 ## [7.0.2](https://github.com/commercelayer/mfe-checkout/compare/v7.0.1...v7.0.2) (2026-11-18)
 
 
