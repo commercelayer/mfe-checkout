@@ -28,12 +28,14 @@ and `@commercelayer/organization-config` to resolve from this app's
 `package.json` pins a published release, so the alias is the only thing that makes a
 local build visible; deploys are unaffected either way.
 
-The `paths` in `tsconfig.json` point at that same sibling checkout, and unlike the
-alias they are not conditional on `CL_RC_LOCAL_PATH`: on a machine that has the
-checkout, `tsc` type-checks against it whatever the manifest pins. So when the two
-drift apart — the checkout on a newer SDK than the app — `pnpm check` and `pnpm build`
-fail locally with `Order` not assignable to `Order`, while CI, which has no sibling
-directory, passes. Keep the app's SDK on the version the pinned release depends on.
+The alias is runtime only: types always come from the release installed in
+`node_modules`. Do not add `paths` for these packages to `tsconfig.json`. `paths`
+cannot read `CL_RC_LOCAL_PATH`, so they would apply on any machine that has the
+sibling checkout, and `tsc` would check against whatever its `dist/` happens to hold.
+A stale `dist/` then breaks `pnpm check` and `pnpm build` locally (missing exports,
+`Order` not assignable to `Order`) while CI, which has no sibling directory, passes.
+Keep the app's SDK on the version the pinned release depends on, or the app and the
+library end up with two copies of the SDK types.
 
 `pnpm rc:bump [sha]` only rewrites `pkg.pr.new` preview URLs; it does nothing while
 the manifest pins an npm version.

@@ -412,7 +412,7 @@ pnpm dev        # prints "react-components: LOCAL -> ..." on startup
 - **Playwright uses it too**: `pnpm test` starts the same dev server, so e2e runs exercise your local library build.
 - **Only works with webpack**, which is what `pnpm dev` uses. Under Turbopack the dev server refuses to start, because it would silently serve the published copy instead.
 - **`pnpm build` fails while the variable is set**, on purpose: a production bundle must never embed a path from your machine. Comment the line out to build.
-- Types come from `../commercelayer-react-components/.../dist/index.d.ts` via `tsconfig.json` whenever that checkout exists next to this repo, independently of the variable.
+- **Types always come from the installed release**, not from your checkout: `tsc` and `pnpm build` check against what `package.json` pins. While you change the library's public API, the editor won't see the new exports until you release and bump.
 
 When the change is ready, release react-components and bump the three `@commercelayer/*` versions in `package.json`. If `package.json` points at `pkg.pr.new` preview builds instead, push the change and run `pnpm rc:bump` to move them to the new commit (defaults to the local checkout's `HEAD`).
 
