@@ -113,9 +113,8 @@ test.describe("paying with the PayPal payment setting", {
   })
 
   /**
-   * A customer of its own: a stored PayPal account cannot be removed by any
-   * token once a payment has used it, so on the shared customer every run would
-   * leave one behind for good.
+   * A customer of its own: every run stores one more PayPal account, and on
+   * the shared customer they would pile up.
    */
   test.describe("saving the account", () => {
     test.use({ customerOrder: "fresh" })

@@ -80,7 +80,7 @@ async function mint(
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<string> {
   // Minting is setup, not the behaviour under test, and it talks to a shared
-  // staging organization over the network — where a connection failure is
+  // test organization over the network — where a connection failure is
   // something that happens. A bounded retry keeps a blip from failing a test
   // that never got as far as opening the checkout; the flow itself is not
   // retried, so a checkout that genuinely does not work still fails.
@@ -336,8 +336,7 @@ interface FixtureType {
    * same way, on the token rather than on the order.
    *
    * `"fresh"` signs in as a customer created for the test alone, for a test
-   * that leaves something on the customer for good — a saved card, which no
-   * token can remove once a payment has used it.
+   * that leaves something on the customer — a saved card.
    */
   customerOrder: CustomerOrder
   /**

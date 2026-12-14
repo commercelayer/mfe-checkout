@@ -104,8 +104,7 @@ test.describe("paying with Checkout.com on the payment_sessions model", {
   })
 
   test.describe("for a signed-in customer", () => {
-    // A fresh customer per run: every run stores one more card, and a wallet
-    // linked to a session cannot be removed.
+    // A fresh customer per run: every run stores one more card.
     test.use({ customerOrder: "fresh" })
 
     test("stores a card the shopper chose to save, as a wallet", async ({

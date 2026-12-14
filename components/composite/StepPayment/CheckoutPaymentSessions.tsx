@@ -431,9 +431,7 @@ export const CheckoutPaymentSessions = ({
               merchant validation then fails on a domain that is not. Remove it
               if that stops being true. Google Pay needs no such statement:
               Google has nothing to validate after the click, so its button
-              renders only where it can work. It renders nothing on a
-              production merchant for now, which needs a Google merchant ID
-              the payment setting does not carry yet. */}
+              renders only where it can work. */}
             <div className={BRAINTREE_WALLETS_CLASS}>
               <PaymentSettingBraintreeApplePay
                 displayName={companyName}

@@ -139,6 +139,15 @@ export type CoercedEnvSchema = {
   PAYMENT_SETTINGS_COUNTRY_CODE?: string;
   
   /**
+   * **PAYMENT_SETTINGS_SINGLE_MARKET_CODE**  
+   * A second market offering a single payment setting, for the auto-select tests.  
+   * It sells to PAYMENT_SETTINGS_COUNTRY_CODE, like the market above. Without it  
+   * those tests skip.  
+   * ![icon](data:image/svg+xml;utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23808080%22%20d%3D%22M29%2022h-5a2.003%202.003%200%200%201-2-2v-6a2%202%200%200%201%202-2h5v2h-5v6h5ZM18%2012h-4V8h-2v14h6a2.003%202.003%200%200%200%202-2v-6a2%202%200%200%200-2-2m-4%208v-6h4v6Zm-6-8H3v2h5v2H4a2%202%200%200%200-2%202v2a2%202%200%200%200%202%202h6v-8a2%202%200%200%200-2-2m0%208H4v-2h4Z%22%2F%3E%3C%2Fsvg%3E)   
+   */
+  PAYMENT_SETTINGS_SINGLE_MARKET_CODE?: string;
+  
+  /**
    * **PAYMENT_SETTINGS_SKU_CODE**  
    * SKU the fixture orders are made of.  
    * ![icon](data:image/svg+xml;utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23808080%22%20d%3D%22M29%2022h-5a2.003%202.003%200%200%201-2-2v-6a2%202%200%200%201%202-2h5v2h-5v6h5ZM18%2012h-4V8h-2v14h6a2.003%202.003%200%200%200%202-2v-6a2%202%200%200%200-2-2m-4%208v-6h4v6Zm-6-8H3v2h5v2H4a2%202%200%200%200-2%202v2a2%202%200%200%200%202%202h6v-8a2%202%200%200%200-2-2m0%208H4v-2h4Z%22%2F%3E%3C%2Fsvg%3E)   
@@ -181,11 +190,11 @@ export type CoercedEnvSchema = {
   
 };
 
-type _CoercedEnvSchema_0c1beac1 = CoercedEnvSchema;
+type _CoercedEnvSchema_6637e5dd = CoercedEnvSchema;
 
 declare module 'varlock/env' {
-  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_0c1beac1> {}
-  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_0c1beac1, 'NEXT_PUBLIC_BASE_PATH' | 'NEXT_PUBLIC_SLUG' | 'NEXT_PUBLIC_DOMAIN' | 'NEXT_PUBLIC_HOSTED' | 'CL_RC_LOCAL_PATH' | 'NEXT_DEV_TUNNEL_HOST' | 'E2E_BASE_URL' | 'E2E_BASE_PROTOCOL' | 'E2E_BASE_PORT' | 'PAYMENT_SETTINGS_MARKET_CODE' | 'PAYMENT_SETTINGS_COUNTRY_CODE' | 'PAYMENT_SETTINGS_SKU_CODE'>> {}
+  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_6637e5dd> {}
+  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_6637e5dd, 'NEXT_PUBLIC_BASE_PATH' | 'NEXT_PUBLIC_SLUG' | 'NEXT_PUBLIC_DOMAIN' | 'NEXT_PUBLIC_HOSTED' | 'CL_RC_LOCAL_PATH' | 'NEXT_DEV_TUNNEL_HOST' | 'E2E_BASE_URL' | 'E2E_BASE_PROTOCOL' | 'E2E_BASE_PORT' | 'PAYMENT_SETTINGS_MARKET_CODE' | 'PAYMENT_SETTINGS_COUNTRY_CODE' | 'PAYMENT_SETTINGS_SINGLE_MARKET_CODE' | 'PAYMENT_SETTINGS_SKU_CODE'>> {}
 }
 
 
@@ -195,4 +204,4 @@ export type EnvSchemaAsStrings = {
       : (NonNullable<CoercedEnvSchema[Property]> extends boolean ? ('true' | 'false') : string)
 };
 
-type _EnvSchemaAsStrings_0c1beac1 = EnvSchemaAsStrings;
+type _EnvSchemaAsStrings_6637e5dd = EnvSchemaAsStrings;

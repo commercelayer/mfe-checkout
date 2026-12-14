@@ -9,9 +9,8 @@ import { expect, test } from "../fixtures/newPaymentsPage"
  * synchronous, because `loadPaymentData()` has to run inside the click's user
  * gesture, and the gift cards on `onPaymentAuthorized`, inside Google's sheet.
  *
- * Braintree's sandbox merchant pays in Google's `TEST` environment, which
- * needs no Google merchant ID, so the button renders here. On a production
- * merchant it renders nothing until the payment setting carries one.
+ * Braintree's sandbox merchant pays in Google's `TEST` environment, so the
+ * button renders here.
  *
  * **What is not covered, and why** — the reason the Adyen suite gives:
  * completing a payment needs a signed-in Google account, and Playwright's

@@ -42,7 +42,7 @@ const DEFAULT_SKU_CODE = "SHIRTWLS000000FFFFFFLXXX"
 const CUSTOMER_EMAIL = "john.doe@example.com"
 
 // Keyed by country, not by market: a market's code is whatever the organization
-// named it ("USANEWPAYMENTS"), so it says nothing about where it sells. No
+// named it, so it says nothing about where it sells. No
 // fallback country either: an unknown one must fail loudly rather than quietly
 // billing a US order to an Italian address.
 const ADDRESSES = {
@@ -254,10 +254,9 @@ async function createGiftCard(amountArg) {
 /**
  * A customer of their own, for a test that leaves something behind on it.
  *
- * Saving a card links a wallet to the customer, and a wallet in use cannot be
- * removed by any token — so on the shared customer every run would add one
- * more for good. A customer per run keeps that to one wallet each, and never
- * puts a card in front of a test that expects none.
+ * Saving a card links a wallet to the customer, so on the shared customer
+ * every run would add one more. A customer per run keeps that to one wallet
+ * each, and never puts a card in front of a test that expects none.
  *
  * The password comes in through PAYMENT_SETTINGS_CUSTOMER_PASSWORD and only the
  * email is printed: the caller already knows the password, so it never has to
