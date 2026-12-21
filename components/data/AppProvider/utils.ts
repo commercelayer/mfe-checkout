@@ -419,9 +419,19 @@ export function checkPaymentMethod(order: Order) {
   if (!hasPaymentMethod && !paymentRequired) {
     hasPaymentMethod = true
   }
-  const isValidPaymentStatus = ["authorized", "free", "paid"].includes(
-    order.payment_status,
-  )
+  // Adyen Pending (MB Way, BLIK): react-components places the order right away
+  // and the AUTHORISATION webhook authorizes it later, so it is placed + unpaid
+  // meanwhile. Only Adyen: other gateways may place unpaid orders for reasons
+  // that are not "payment on its way" (Checkout.com declined, for one).
+  const isAdyenPending =
+    order.payment_status === "unpaid" &&
+    paymentSource?.type === "adyen_payments" &&
+    ["Pending", "Received"].includes(
+      paymentSource?.payment_response?.resultCode,
+    )
+  const isValidPaymentStatus =
+    ["authorized", "free", "paid"].includes(order.payment_status) ||
+    isAdyenPending
   const isPlaced = order.status === "placed" || order.status === "approved"
   const isComplete = isPlaced && isValidPaymentStatus
 
